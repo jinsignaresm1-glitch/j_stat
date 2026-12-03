@@ -10,7 +10,8 @@ Los libros de biblioteca/ tienen licencias independientes, documentadas en bibli
 
 ## Ejecutables
 
-- Este paquete contiene las fuentes; los ejecutables se generan al compilar y no están dentro del ZIP.
+- [Descargar j_stat 0.0.4 para Windows de 64 bits (.exe)](https://github.com/jinsignaresm1-glitch/j_stat/raw/refs/heads/main/descargas/j_stat-0.0.4-windows-x64.exe). [SHA-256](descargas/j_stat-0.0.4-windows-x64.exe.sha256). R se instala por separado para ejecutar los análisis.
+- El ZIP original contiene solo las fuentes; el ejecutable portable publicado está en `descargas/`.
 - `dist/0.0.4/j_stat.exe`: aplicación portable de un solo archivo para Windows de 64 bits.
 - `dist/0.0.4/j_stat_instalador.exe`: instalador por usuario, con acceso directo en Inicio y desinstalación desde Windows. No requiere permisos de administrador.
 
