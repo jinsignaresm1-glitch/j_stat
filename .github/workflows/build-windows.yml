@@ -39,10 +39,16 @@ jobs:
           $exe = 'dist/0.0.4/j_stat.exe'
           if (-not (Test-Path -LiteralPath $exe)) { throw 'Falta j_stat.exe.' }
           $report = Join-Path $env:RUNNER_TEMP 'jstat-selftest.json'
-          # PowerShell no espera a que termine una aplicación Windows sin consola con &.
-          $process = Start-Process -FilePath (Resolve-Path -LiteralPath $exe) -ArgumentList @('--self-test', $report) -Wait -PassThru
-          if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $report)) {
-            Write-Host "::error::Autodiagnóstico: salida $($process.ExitCode), informe presente $((Test-Path -LiteralPath $report))."
+          # El ejecutable GUI puede mantener un proceso hijo después de escribir el informe.
+          $process = Start-Process -FilePath (Resolve-Path -LiteralPath $exe) -ArgumentList @('--self-test', $report) -PassThru
+          for ($attempt = 0; $attempt -lt 90; $attempt++) {
+            if (Test-Path -LiteralPath $report) { break }
+            Start-Sleep -Seconds 1
+          }
+          if (-not (Test-Path -LiteralPath $report)) {
+            $process.Refresh()
+            Write-Host "::error::Autodiagnóstico sin informe tras 90 s; proceso terminado: $($process.HasExited)."
+            if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
             throw 'Falló el autodiagnóstico.'
           }
           $test = Get-Content -LiteralPath $report -Raw | ConvertFrom-Json
