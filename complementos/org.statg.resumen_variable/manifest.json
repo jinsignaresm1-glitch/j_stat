@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "org.statg.resumen_variable",
+  "name": "Resumen de variable",
+  "version": "1.1.0",
+  "description": "Estadísticos descriptivos e histograma para una variable numérica.",
+  "author": "STAT_G",
+  "requires": {
+    "stat_g": ">=0.0.2",
+    "r": ">=4.0.0",
+    "r_packages": ["jsonlite"]
+  },
+  "actions": [
+    {
+      "id": "resumen_variable",
+      "label": "Resumen de variable",
+      "menu": ["Describir", "Resumen de datos"],
+      "entrypoint": "R/analisis.R",
+      "inputs": [
+        {"id": "variable", "label": "Variable numérica", "kind": "numeric_column", "required": true}
+      ],
+      "options": [
+        {"id": "histograma", "label": "Mostrar histograma", "kind": "boolean", "default": true},
+        {"id": "modo", "label": "Mostrar", "kind": "choice", "default": "frecuencia", "choices": ["frecuencia", "porcentaje", "acumulada", "porcentaje_acumulado"]},
+        {"id": "color", "label": "Color de barras", "kind": "color", "default": "#4C78A8"},
+        {"id": "fondo", "label": "Fondo", "kind": "color", "default": "#FFFFFF"},
+        {"id": "lineas", "label": "Líneas de cuadrícula", "kind": "boolean", "default": true},
+        {"id": "titulo", "label": "Título", "kind": "text", "default": ""},
+        {"id": "eje_x", "label": "Eje X", "kind": "text", "default": ""},
+        {"id": "eje_y", "label": "Eje Y", "kind": "text", "default": ""}
+      ]
+    }
+  ]
+}

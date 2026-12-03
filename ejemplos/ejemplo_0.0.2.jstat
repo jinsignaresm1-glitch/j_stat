@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "name": "Ejemplo 0.0.2",
+  "sheets": [
+    {
+      "name": "Mediciones",
+      "columns": [
+        {
+          "id": "c1",
+          "name": "Antes",
+          "type": "numeric"
+        },
+        {
+          "id": "c2",
+          "name": "Después",
+          "type": "numeric"
+        }
+      ],
+      "rows": [
+        [
+          "5",
+          "6"
+        ],
+        [
+          "7",
+          "8"
+        ],
+        [
+          "6",
+          "7"
+        ],
+        [
+          "9",
+          "11"
+        ],
+        [
+          "8",
+          "9"
+        ],
+        [
+          "10",
+          "12"
+        ],
+        [
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "analyses": [
+    {
+      "title": "Resumen de variable",
+      "plugin_id": "org.statg.resumen_variable",
+      "plugin_version": "1.1.0",
+      "action_id": "resumen_variable",
+      "sheet": 0,
+      "selections": {
+        "variable": "c1"
+      },
+      "options": {
+        "histograma": true,
+        "modo": "porcentaje",
+        "color": "#3F80B8",
+        "fondo": "#FFFFFF",
+        "lineas": true,
+        "titulo": "Distribución de mediciones",
+        "eje_x": "Antes",
+        "eje_y": "Porcentaje (%)"
+      },
+      "result": {
+        "schema_version": 1,
+        "status": "ok",
+        "panels": [
+          {
+            "id": "resumen",
+            "type": "table",
+            "title": "Resumen de Antes",
+            "columns": [
+              "Estadístico",
+              "Valor"
+            ],
+            "rows": [
+              [
+                "Observaciones",
+                7
+              ],
+              [
+                "Valores válidos",
+                6
+              ],
+              [
+                "Valores faltantes",
+                1
+              ],
+              [
+                "Media",
+                7.5
+              ],
+              [
+                "Mediana",
+                7.5
+              ],
+              [
+                "Desviación estándar muestral",
+                1.87082869338697
+              ],
+              [
+                "Mínimo",
+                5
+              ],
+              [
+                "Cuartil 1",
+                6.25
+              ],
+              [
+                "Cuartil 3",
+                8.75
+              ],
+              [
+                "Máximo",
+                10
+              ]
+            ]
+          },
+          {
+            "id": "histograma",
+            "type": "chart",
+            "title": "Histograma de Antes",
+            "path": "histograma.png",
+            "image_base64": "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usqpjM+OJmCVLnSVU8pKhG/vGo+Xl9vtzrfu5+UUq3Ss0t3utsB7woJVOlbprFKIMAGrdKGrnFKEz44ef/rMDBE+Cqt0oaucypTPji6+bvfzcopVOlbprMqU29E//RwifBRW6UJXOZXxMWECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlEGECVulCVzmlCBEery6/bvfzcopVOlbprMp+jvD49r38ut3PyylW6VilsypbifDtXePx8nK73fsG/DPuttD3nhDAb30fEwL4re2zo5n3o6zSsUp3fxURFqzSsUoXGiGAV0QINON2tGCVjlW60NvRiU9WF1bpJq7idhRoRoRAM25HC1bpWKULvR2d+GR1YZVu4ipuR4FmRAg043a0YJWOVbq+29G7Xu7/cBNW6Vil+2HVvgi7HtnBKh2rdNYqIkzAKt1fuIoIE7BK9xeuIsIErNL9hauIMAGrdH/hKiJMwCrdX7iKCBOwSvcXrso8EvAPIUKgGRECzYgQaEaEQDMiBJoRIdCMCIFmRAg0I0Kg2a4If/7txB1SR4XO6p5wInHV6yJj2bYINz2u5bgFDwuT+VwlrnqNz1m26URpT9SrzFW3yGGJl3vkquMWG2HibcOv5ytwVdxl9Vvg5X4LXRUb4b6HNvxKMG9V5qbIj75+PVN5s1Ij3PzQizL/ryF3U+Cu48hbRYRXpF5Y3QPOhD5Xt8BVqRFmvgkzVyVOSn2uIlelRpj5EUXqqu4Bp0Kfq8BVsV8nBCAiQqAZEQLNiBBoRoRAMyIEmhEh0IwIgWZECDQjQqAZEQLNiBBoRoRAMyIEmhEh0IwIgWZECDQjQqAZEQLNiBBoRoTzHX/4ewzBG2288sfh8vYciDfaeMfbn3n5+w/5//hL5p8OiDO8ncZ7i/D1v7NxfPwxtJF/Ti7O8GaarjZXI8QIvKmme/sP/X6J8O2/S8ft6BS8naY7fU/45ccQjzfTcG//IYTz21HeuiPwZhrue4R8dnQe3k5AMyIEmhEh0IwIgWZECDQjQqAZEQLNiBBoRoRAMyIEmhEh0IwIgWZECDQjQqAZEQLNiBBoRoRAMyIEmv0/QtYYVWRID8wAAAAASUVORK5CYII="
+          }
+        ],
+        "messages": []
+      },
+      "zoom": 1.0
+    },
+    {
+      "title": "Prueba t de dos variables",
+      "plugin_id": "org.statg.basicos",
+      "plugin_version": "1.1.1",
+      "action_id": "prueba_t",
+      "sheet": 0,
+      "selections": {
+        "variable_x": "c1",
+        "variable_y": "c2"
+      },
+      "options": {
+        "pareada": true
+      },
+      "result": {
+        "schema_version": 1,
+        "status": "ok",
+        "panels": [
+          {
+            "id": "prueba_t",
+            "type": "table",
+            "title": "Prueba t: Antes y Después",
+            "columns": [
+              "Estadístico",
+              "Valor"
+            ],
+            "rows": [
+              [
+                "Tipo",
+                "Pareada"
+              ],
+              [
+                "N Antes",
+                6
+              ],
+              [
+                "N Después",
+                6
+              ],
+              [
+                "Media Antes",
+                7.5
+              ],
+              [
+                "Media Después",
+                8.83333333333333
+              ],
+              [
+                "Estadístico t",
+                -6.32455532033676
+              ],
+              [
+                "Grados de libertad",
+                5
+              ],
+              [
+                "Valor p",
+                0.00145658179429101
+              ],
+              [
+                "IC 95% inferior",
+                -1.87525956749782
+              ],
+              [
+                "IC 95% superior",
+                -0.791407099168844
+              ]
+            ]
+          }
+        ],
+        "messages": []
+      },
+      "zoom": 1.0
+    }
+  ],
+  "operationalizations": [
+    {
+      "fields": {
+        "objetivo": "Describir cambios en mediciones",
+        "variable": "Cambio",
+        "poblacion": "Muestra piloto",
+        "unidad": "Participante",
+        "dimensiones": "Magnitud",
+        "fuentes": "Registro de medición"
+      },
+      "prompt": "Borrador de operacionalización",
+      "response": "Revisar indicador, unidad, escala y codificación con el equipo."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Datos locales y credenciales
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*secret*
+*token*
+
+# Compilación, cachés y entornos
+.build_env/
+.venv/
+venv/
+build/
+dist/
+__pycache__/
+*.py[cod]
+*.spec.bak
+
+# Datos y referencias privadas del proyecto original
+log/
+manuales guias/
+docs/fuentes/
+docs/qa_*/
+*Statgraphics*manual*.pdf

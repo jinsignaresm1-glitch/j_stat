@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stat-g.local/schemas/complemento-manifest-v1.schema.json",
+  "title": "Manifiesto de complemento STAT_G v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "name", "version", "description", "author", "requires", "actions"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_-]*)+$"},
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "description": {"type": "string", "minLength": 1},
+    "author": {"type": "string", "minLength": 1},
+    "requires": {
+      "type": "object", "additionalProperties": false,
+      "required": ["stat_g", "r", "r_packages"],
+      "properties": {
+        "stat_g": {"type": "string", "pattern": "^>=[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "r": {"type": "string", "pattern": "^>=[0-9]+\\.[0-9]+\\.[0-9]+$"},
+        "r_packages": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9.]*$"}}
+      }
+    },
+    "actions": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "label", "menu", "entrypoint", "inputs", "options"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "label": {"type": "string", "minLength": 1},
+          "menu": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "entrypoint": {"type": "string", "pattern": "^R/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\\.R$"},
+          "inputs": {"type": "array", "items": {"$ref": "#/$defs/input"}},
+          "options": {"type": "array", "items": {"$ref": "#/$defs/option"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "input": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "label", "kind", "required"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "label": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["numeric_column", "text_column", "any_column"]},
+        "required": {"type": "boolean"}
+      }
+    },
+    "option": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "label", "kind", "default"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "label": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["boolean", "choice", "text", "color"]},
+        "default": {"type": ["boolean", "string"]},
+        "choices": {"type": "array", "minItems": 1, "uniqueItems": true,
+                    "items": {"type": "string", "minLength": 1}}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "boolean"}}},
+         "then": {"properties": {"default": {"type": "boolean"}}}},
+        {"if": {"properties": {"kind": {"const": "choice"}}},
+         "then": {"required": ["choices"], "properties": {"default": {"type": "string"}}}},
+        {"if": {"properties": {"kind": {"enum": ["text", "color"]}}},
+         "then": {"properties": {"default": {"type": "string"}}}}
+      ]
+    }
+  }
+}
