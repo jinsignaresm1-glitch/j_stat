@@ -39,12 +39,19 @@ jobs:
           $exe = 'dist/0.0.4/j_stat.exe'
           if (-not (Test-Path -LiteralPath $exe)) { throw 'Falta j_stat.exe.' }
           $report = Join-Path $env:RUNNER_TEMP 'jstat-selftest.json'
-          & $exe --self-test $report
-          if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $report)) { throw 'Falló el autodiagnóstico.' }
+          # PowerShell no espera a que termine una aplicación Windows sin consola con &.
+          $process = Start-Process -FilePath (Resolve-Path -LiteralPath $exe) -ArgumentList @('--self-test', $report) -Wait -PassThru
+          if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $report)) {
+            Write-Host "::error::Autodiagnóstico: salida $($process.ExitCode), informe presente $((Test-Path -LiteralPath $report))."
+            throw 'Falló el autodiagnóstico.'
+          }
           $test = Get-Content -LiteralPath $report -Raw | ConvertFrom-Json
           if ($test.version -ne '0.0.4' -or $test.status -ne 'ok' -or
               $test.books_found.unap -ne $true -or $test.books_found.navarro -ne $true -or
-              @($test.plugins).Count -ne 2) { throw 'El ejecutable no contiene todos los recursos.' }
+              @($test.plugins).Count -ne 2) {
+            Write-Host "::error::Informe del ejecutable: $($test | ConvertTo-Json -Compress -Depth 4)"
+            throw 'El ejecutable no contiene todos los recursos.'
+          }
           New-Item -ItemType Directory -Force -Path descargas | Out-Null
           $download = 'descargas/j_stat-0.0.4-windows-x64.exe'
           Copy-Item -LiteralPath $exe -Destination $download
