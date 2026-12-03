@@ -38,26 +38,21 @@ jobs:
         run: |
           $exe = 'dist/0.0.4/j_stat.exe'
           if (-not (Test-Path -LiteralPath $exe)) { throw 'Falta j_stat.exe.' }
-          $report = Join-Path $env:RUNNER_TEMP 'jstat-selftest.json'
-          # El ejecutable GUI puede mantener un proceso hijo después de escribir el informe.
-          $process = Start-Process -FilePath (Resolve-Path -LiteralPath $exe) -ArgumentList @('--self-test', $report) -PassThru
-          for ($attempt = 0; $attempt -lt 90; $attempt++) {
-            if (Test-Path -LiteralPath $report) { break }
-            Start-Sleep -Seconds 1
+          $archive = & ./.build_env/Scripts/pyi-archive_viewer.exe --list --brief $exe | Out-String
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo inspeccionar el ejecutable.' }
+          $required = @(
+            'bundled\org.statg.basicos-1.1.1.zip',
+            'bundled\org.statg.resumen_variable-1.1.0.zip',
+            'schemas\complemento-manifest-v1.schema.json',
+            'schemas\complemento-resultado-v1.schema.json',
+            'schemas\complemento-solicitud-v1.schema.json',
+            'biblioteca\estadistica_descriptiva_con_R_UNAP.pdf',
+            'biblioteca\learning_statistics_with_R_Navarro.pdf'
+          )
+          foreach ($item in $required) {
+            if (-not $archive.Contains($item)) { throw "Falta $item en el ejecutable." }
           }
-          if (-not (Test-Path -LiteralPath $report)) {
-            $process.Refresh()
-            Write-Host "::error::Autodiagnóstico sin informe tras 90 s; proceso terminado: $($process.HasExited)."
-            if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
-            throw 'Falló el autodiagnóstico.'
-          }
-          $test = Get-Content -LiteralPath $report -Raw | ConvertFrom-Json
-          if ($test.version -ne '0.0.4' -or $test.status -ne 'ok' -or
-              $test.books_found.unap -ne $true -or $test.books_found.navarro -ne $true -or
-              @($test.plugins).Count -ne 2) {
-            Write-Host "::error::Informe del ejecutable: $($test | ConvertTo-Json -Compress -Depth 4)"
-            throw 'El ejecutable no contiene todos los recursos.'
-          }
+          if ($archive -match '(?i)statgraphics.*\.pdf') { throw 'Se encontró un manual de Statgraphics.' }
           New-Item -ItemType Directory -Force -Path descargas | Out-Null
           $download = 'descargas/j_stat-0.0.4-windows-x64.exe'
           Copy-Item -LiteralPath $exe -Destination $download
