@@ -1,0 +1,64 @@
+name: Build Windows executable
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/build-windows.yml
+      - compilar.ps1
+      - j_stat.py
+      - j_stat.spec
+      - jstat_base/**
+      - schemas/**
+      - complementos/**
+      - distribucion/**
+      - biblioteca/**
+      - requirements-build.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build portable executable
+        shell: pwsh
+        run: |
+          python -m venv .build_env
+          ./compilar.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'La compilación falló.' }
+      - name: Verify and prepare download
+        shell: pwsh
+        run: |
+          $exe = 'dist/0.0.4/j_stat.exe'
+          if (-not (Test-Path -LiteralPath $exe)) { throw 'Falta j_stat.exe.' }
+          $report = Join-Path $env:RUNNER_TEMP 'jstat-selftest.json'
+          & $exe --self-test $report
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $report)) { throw 'Falló el autodiagnóstico.' }
+          $test = Get-Content -LiteralPath $report -Raw | ConvertFrom-Json
+          if ($test.version -ne '0.0.4' -or $test.status -ne 'ok' -or
+              $test.books_found.unap -ne $true -or $test.books_found.navarro -ne $true -or
+              @($test.plugins).Count -ne 2) { throw 'El ejecutable no contiene todos los recursos.' }
+          New-Item -ItemType Directory -Force -Path descargas | Out-Null
+          $download = 'descargas/j_stat-0.0.4-windows-x64.exe'
+          Copy-Item -LiteralPath $exe -Destination $download
+          $hash = (Get-FileHash -LiteralPath $download -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -LiteralPath 'descargas/j_stat-0.0.4-windows-x64.exe.sha256' -Encoding ascii -NoNewline -Value "$hash  j_stat-0.0.4-windows-x64.exe`n"
+      - name: Publish executable in repository
+        shell: pwsh
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add descargas/j_stat-0.0.4-windows-x64.exe descargas/j_stat-0.0.4-windows-x64.exe.sha256
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m 'Añadir ejecutable Windows de j_stat 0.0.4'
+            git push origin HEAD:main
+            if ($LASTEXITCODE -ne 0) { throw 'No se pudo publicar el ejecutable.' }
+          }
